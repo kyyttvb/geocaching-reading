@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geocaching Adventure: Reading Lesson</title>
+<link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root {
+      --forest-dark: #1f4022;
+      --forest-main: #2e6032;
+      --forest-light: #4a834e;
+      --forest-soft: #e6f0e6;
+      --beige-bg: #f4eee1;
+      --cream-card: #fffdf8;
+      --orange-accent: #e67e22;
+      --orange-dark: #c96412;
+      --orange-soft: #fef0e1;
+      --text-main: #2c2f2c;
+      --text-muted: #5d645d;
+      --border-soft: #dfd5c0;
+      --correct-bg: #dff5e3;
+      --correct-border: #2e8540;
+      --correct-text: #1b5c28;
+      --wrong-bg: #fde4e4;
+      --wrong-border: #c93b3b;
+      --wrong-text: #8f1d1d;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 3px 10px rgba(31, 64, 34, 0.08);
+      --shadow-md: 0 8px 24px rgba(31, 64, 34, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", "Trebuchet MS", "Nunito", system-ui, -apple-system, sans-serif;
+      background-color: var(--beige-bg);
+      background-image:
+        radial-gradient(rgba(46, 96, 50, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text-main);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* Header & Sticky Progress Bar */
+    .hero-header {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-main) 65%, var(--forest-light) 100%);
+      color: #fffdf8;
+      padding: 28px 20px 24px;
+      text-align: center;
+      border-bottom: 5px solid var(--orange-accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fffdf8;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-header h1 {
+      font-size: clamp(1.6rem, 3.8vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 248, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border-soft);
+      padding: 10px 18px;
+      box-shadow: 0 4px 12px rgba(31, 64, 34, 0.08);
+    }
+
+    .sticky-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .progress-label {
+      font-weight: 700;
+      color: var(--forest-dark);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: var(--beige-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      min-width: 110px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange-accent), #f39c12, var(--forest-light));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      background: var(--forest-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .quick-nav a:hover {
+      background: var(--orange-accent);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 26px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Card Sections */
+    .card {
+      background: var(--cream-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--border-soft);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .task-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--orange-accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 var(--orange-dark);
+    }
+
+    .task-num.green {
+      background: var(--forest-main);
+      box-shadow: 0 3px 0 var(--forest-dark);
+    }
+
+    .section-header h2 {
+      font-size: 1.32rem;
+      color: var(--forest-dark);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--beige-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+    }
+
+    .score-badge.perfect {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border-color: var(--correct-border);
+    }
+
+    .score-badge.partial {
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      border-color: var(--orange-accent);
+    }
+
+    .instruction {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 999px;
+      transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-check {
+      background: var(--forest-main);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--forest-dark);
+    }
+
+    .btn-check:hover {
+      background: var(--forest-light);
+    }
+
+    .btn-reset {
+      background: var(--beige-bg);
+      color: var(--forest-dark);
+      border: 2px solid var(--border-soft);
+    }
+
+    .btn-reset:hover {
+      background: #e9e0cc;
+    }
+
+    .btn-accent {
+      background: var(--orange-accent);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--orange-dark);
+    }
+
+    .btn-accent:hover {
+      background: #f08a30;
+    }
+
+    .feedback-msg {
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .feedback-msg.show {
+      display: inline-block;
+    }
+
+    .feedback-msg.good {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+    }
+
+    .feedback-msg.try-again {
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+    }
+
+    /* Task 1: Word Bank & Story Sections */
+    .word-bank-wrap {
+      background: var(--forest-soft);
+      border: 2px solid #b9d3bb;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .word-bank-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--forest-dark);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .word-bank-hint {
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--forest-main);
+      font-size: 0.84rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .word-chip {
+      background: #fff;
+      border: 2px solid var(--forest-main);
+      color: var(--forest-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(.used) {
+      background: var(--orange-soft);
+      border-color: var(--orange-accent);
+      transform: translateY(-1px);
+    }
+
+    .word-chip.selected {
+      background: var(--orange-accent);
+      border-color: var(--orange-dark);
+      color: #fff;
+      box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.28);
+      transform: scale(1.05);
+    }
+
+    .word-chip.used {
+      opacity: 0.42;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      background: #eae6dc;
+      border-color: #c7c0b0;
+    }
+
+    .story-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .story-section {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: center;
+      background: #fffaf0;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .story-section:nth-child(even) {
+      grid-template-columns: 290px 1fr;
+    }
+
+    .story-section:nth-child(even) .story-image-box {
+      order: -1;
+    }
+
+    .story-text h3 {
+      color: var(--orange-dark);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .story-text p {
+      font-size: 1.05rem;
+      line-height: 2;
+      color: var(--text-main);
+    }
+
+    .gap-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 108px;
+      height: 32px;
+      padding: 0 12px;
+      margin: 0 3px;
+      border-radius: 8px;
+      border: 2px dashed var(--orange-accent);
+      background: #fff;
+      color: var(--forest-dark);
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.2s ease;
+    }
+
+    .gap-slot:hover {
+      background: var(--orange-soft);
+    }
+
+    .gap-slot.filled {
+      border-style: solid;
+      border-color: var(--forest-main);
+      background: var(--forest-soft);
+    }
+
+    .gap-slot.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .gap-slot.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .story-image-box {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 3px solid var(--border-soft);
+      background: var(--beige-bg);
+      box-shadow: var(--shadow-sm);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Vocabulary Block */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 12px;
+    }
+
+    .vocab-item {
+      background: #fffaf0;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .vocab-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--forest-light);
+    }
+
+    .vocab-icon {
+      font-size: 1.5rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--forest-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .vocab-en {
+      font-weight: 800;
+      color: var(--forest-dark);
+      font-size: 0.96rem;
+      line-height: 1.25;
+    }
+
+    .vocab-ua {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    /* Task 2: Reorder Sentences */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fffaf0;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: all 0.2s ease;
+    }
+
+    .order-item.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .order-item.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .order-pos {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--forest-main);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.92rem;
+    }
+
+    .order-text {
+      flex: 1;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .order-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--border-soft);
+      background: #fff;
+      color: var(--forest-dark);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .arrow-btn:hover:not(:disabled) {
+      background: var(--orange-soft);
+      border-color: var(--orange-accent);
+      color: var(--orange-dark);
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    /* Task 3: Speaking Zone */
+    .speaking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .speak-card {
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .speak-card.c1 { background: #e8f4e8; border-color: #a9cfa9; }
+    .speak-card.c2 { background: #fef1e0; border-color: #f3c48f; }
+    .speak-card.c3 { background: #e5f1f8; border-color: #a6cde3; }
+    .speak-card.c4 { background: #f6e9f2; border-color: #d6b2cc; }
+
+    .speak-q {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+
+    .hint-toggle {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .hint-toggle:hover {
+      background: #fff;
+    }
+
+    .hint-box {
+      display: none;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-style: italic;
+      color: var(--forest-dark);
+      border-left: 4px solid var(--orange-accent);
+    }
+
+    .hint-box.open {
+      display: block;
+    }
+
+    /* Task 4: True or False */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fffaf0;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .tf-item.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .tf-item.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .tf-sentence {
+      flex: 1;
+      min-width: 240px;
+      font-weight: 600;
+    }
+
+    .tf-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tf-btn {
+      border: 2px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tf-btn:hover {
+      border-color: var(--orange-accent);
+    }
+
+    .tf-btn.active-true {
+      background: var(--forest-main);
+      border-color: var(--forest-dark);
+      color: #fff;
+    }
+
+    .tf-btn.active-false {
+      background: var(--orange-accent);
+      border-color: var(--orange-dark);
+      color: #fff;
+    }
+
+    /* Task 5: Multiple Choice */
+    .mc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mc-item {
+      background: #fffaf0;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .mc-item.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .mc-item.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .mc-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mc-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 2px solid var(--border-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .mc-opt:hover {
+      border-color: var(--forest-main);
+    }
+
+    .mc-opt input {
+      accent-color: var(--forest-main);
+      cursor: pointer;
+    }
+
+    /* Task 6: Match Sentence Halves */
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+      background: #fffaf0;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .match-item.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .match-item.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .match-start {
+      font-weight: 700;
+      color: var(--forest-dark);
+    }
+
+    .match-select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .match-select:focus {
+      outline: none;
+      border-color: var(--orange-accent);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 760px) {
+      .story-section,
+      .story-section:nth-child(even) {
+        grid-template-columns: 1fr;
+      }
+
+      .story-section:nth-child(even) .story-image-box {
+        order: 0;
+      }
+
+      .match-item {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 18px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="hero-header">
+    <div class="hero-badge">🧭 A2 English Reading Lesson</div>
+    <h1>Geocaching Adventure: Reading Lesson</h1>
+    <p class="hero-subtitle">Explore your town, find hidden treasure, learn new words, and complete all the challenges!</p>
+  </header>
+
+  <!-- Sticky Progress Bar -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="progress-info">
+        <span class="progress-label" id="progressText">Progress: 0 / 5 tasks</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <nav class="quick-nav" aria-label="Quick navigation">
+        <a href="#task1">Task 1</a>
+        <a href="#vocab">Vocabulary</a>
+        <a href="#task2">Task 2</a>
+        <a href="#task3">Speaking</a>
+        <a href="#task4">Task 4</a>
+        <a href="#task5">Task 5</a>
+        <a href="#task6">Task 6</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- TASK 1: Read and Fill in the Gaps -->
+    <section class="card" id="task1">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="task-num">1</span>
+          <h2>Read the text and fill in the gaps from the box.</h2>
+        </div>
+        <span class="score-badge" id="score1">Score: 0 / 9</span>
+      </div>
+
+      <p class="instruction">
+        Click a word in the Word Bank, then click a blank space in the text to put it there. Click a filled blank to remove the word.
+      </p>
+
+      <div class="word-bank-wrap">
+        <div class="word-bank-title">
+          <span>🎒 Word Bank</span>
+          <span class="word-bank-hint" id="selectedWordStatus">Select a word first</span>
+        </div>
+        <div class="word-bank" id="wordBank"></div>
+      </div>
+
+      <div class="story-grid">
+        <!-- Section 1 -->
+        <article class="story-section">
+          <div class="story-text">
+            <h3>📱 How do I start the game?</h3>
+            <p>
+              Just
+              <span class="gap-slot" data-answer="download" data-id="g1"></span>
+              the free app. Then come outside with your phone.
+              <span class="gap-slot" data-answer="explore" data-id="g2"></span>
+              your town, find all the treasure and ‘catch’ it.
+            </p>
+          </div>
+          <div class="story-image-box">
+            <img src="Gemini_Generated_Image.jpeg" alt="Start the game">
+          </div>
+        </article>
+
+        <!-- Section 2 -->
+        <article class="story-section">
+          <div class="story-text">
+            <h3>🗺️ How do I play?</h3>
+            <p>
+              Just walk around the streets in your town. Can you see any treasure? No? Don’t worry! When you are near some treasure, your phone makes a
+              <span class="gap-slot" data-answer="noise" data-id="g3"></span>.
+              Look at your phone’s
+              <span class="gap-slot" data-answer="screen" data-id="g4"></span>.
+              Is there a box near the café or in the middle of the street?
+            </p>
+          </div>
+          <div class="story-image-box">
+            <img src="Gemini_Generated_Image (1).jpeg" alt="Play the game">
+          </div>
+        </article>
+
+        <!-- Section 3 -->
+        <article class="story-section">
+          <div class="story-text">
+            <h3>📸 What do I do when I see some treasure?</h3>
+            <p>
+              First, you ‘catch’ the treasure. Just
+              <span class="gap-slot" data-answer="touch" data-id="g5"></span>
+              the treasure on your screen. Now the treasure is yours - and you win 100 points! Take a
+              <span class="gap-slot" data-answer="photo" data-id="g6"></span>
+              of your treasure in each place - for example, next to the bus station or near the sports centre. Don’t forget because you win extra points for this!
+            </p>
+          </div>
+          <div class="story-image-box">
+            <img src="Gemini_Generated_Image (2).jpeg" alt="Take a photo">
+          </div>
+        </article>
+
+        <!-- Section 4 -->
+        <article class="story-section">
+          <div class="story-text">
+            <h3>🌲 What’s next?</h3>
+            <p>
+              Find lots of treasure. When you have ten things, join a
+              <span class="gap-slot" data-answer="team" data-id="g7"></span>.
+              Teams work together and win more points. Have fun and enjoy your new game. But please remember: you must be
+              <span class="gap-slot" data-answer="careful" data-id="g8"></span>
+              in the town centre. You mustn't walk into people! Also, don’t cross the street in front of cars. And don't fall into a
+              <span class="gap-slot" data-answer="river" data-id="g9"></span>!
+              And please, be careful in forest!
+            </p>
+          </div>
+          <div class="story-image-box">
+            <img src="Gemini_Generated_Image (3).jpeg" alt="Be careful in the forest">
+          </div>
+        </article>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-check" onclick="checkTask1()">✔ Check</button>
+        <button class="btn btn-reset" onclick="resetTask1()">↺ Reset</button>
+        <span class="feedback-msg" id="fb1"></span>
+      </div>
+    </section>
+
+    <!-- VOCABULARY BLOCK -->
+    <section class="card" id="vocab">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="task-num green">📖</span>
+          <h2>Vocabulary (Словничок)</h2>
+        </div>
+      </div>
+      <p class="instruction">Learn these useful words from the text:</p>
+
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </section>
+
+    <!-- TASK 2: Put the instructions in the correct order -->
+    <section class="card" id="task2">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="task-num">2</span>
+          <h2>Put the instructions in the correct order.</h2>
+        </div>
+        <span class="score-badge" id="score2">Score: 0 / 6</span>
+      </div>
+      <p class="instruction">Use the Up (▲) and Down (▼) buttons to move each sentence into the correct order (1 to 6).</p>
+
+      <div class="order-list" id="orderList"></div>
+
+      <div class="actions">
+        <button class="btn btn-check" onclick="checkTask2()">✔ Check</button>
+        <button class="btn btn-accent" onclick="showOrderTask2()">👁 Show Order</button>
+        <button class="btn btn-reset" onclick="resetTask2()">↺ Reset</button>
+        <span class="feedback-msg" id="fb2"></span>
+      </div>
+    </section>
+
+    <!-- TASK 3: Speaking Zone -->
+    <section class="card" id="task3">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="task-num green">3</span>
+          <h2>Speaking Zone: Tell me...</h2>
+        </div>
+      </div>
+      <p class="instruction">Talk with your teacher or partner. Need help? Click <strong>Show Hint</strong> for a sentence starter!</p>
+
+      <div class="speaking-grid">
+        <div class="speak-card c1">
+          <div class="speak-q">1. What is geocaching?</div>
+          <button class="hint-toggle" onclick="toggleHint(this)">💡 Show Hint</button>
+          <div class="hint-box">It is a game where you...</div>
+        </div>
+
+        <div class="speak-card c2">
+          <div class="speak-q">2. How do you start playing?</div>
+          <button class="hint-toggle" onclick="toggleHint(this)">💡 Show Hint</button>
+          <div class="hint-box">First, you download...</div>
+        </div>
+
+        <div class="speak-card c3">
+          <div class="speak-q">3. What do you do when you find a geocache?</div>
+          <button class="hint-toggle" onclick="toggleHint(this)">💡 Show Hint</button>
+          <div class="hint-box">You touch the screen, and then...</div>
+        </div>
+
+        <div class="speak-card c4">
+          <div class="speak-q">4. What are some things to remember when playing geocaching?</div>
+          <button class="hint-toggle" onclick="toggleHint(this)">💡 Show Hint</button>
+          <div class="hint-box">You must be careful... You mustn't...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASK 4: True or False -->
+    <section class="card" id="task4">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="task-num">4</span>
+          <h2>True or False?</h2>
+        </div>
+        <span class="score-badge" id="score4">Score: 0 / 6</span>
+      </div>
+      <p class="instruction">Read the sentences and click <strong>True</strong> or <strong>False</strong>.</p>
+
+      <div class="tf-list" id="tfList"></div>
+
+      <div class="actions">
+        <button class="btn btn-check" onclick="checkTask4()">✔ Check</button>
+        <button class="btn btn-reset" onclick="resetTask4()">↺ Reset</button>
+        <span class="feedback-msg" id="fb4"></span>
+      </div>
+    </section>
+
+    <!-- TASK 5: Choose the correct word -->
+    <section class="card" id="task5">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="task-num">5</span>
+          <h2>Choose the correct word.</h2>
+        </div>
+        <span class="score-badge" id="score5">Score: 0 / 5</span>
+      </div>
+      <p class="instruction">Pick the best word to finish each sentence.</p>
+
+      <div class="mc-list" id="mcList"></div>
+
+      <div class="actions">
+        <button class="btn btn-check" onclick="checkTask5()">✔ Check</button>
+        <button class="btn btn-reset" onclick="resetTask5()">↺ Reset</button>
+        <span class="feedback-msg" id="fb5"></span>
+      </div>
+    </section>
+
+    <!-- TASK 6: Match the sentence halves -->
+    <section class="card" id="task6">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="task-num">6</span>
+          <h2>Match the sentence halves (Safety &amp; Rules).</h2>
+        </div>
+        <span class="score-badge" id="score6">Score: 0 / 5</span>
+      </div>
+      <p class="instruction">Choose the correct ending for each sentence from the dropdown list.</p>
+
+      <div class="match-list" id="matchList"></div>
+
+      <div class="actions">
+        <button class="btn btn-check" onclick="checkTask6()">✔ Check</button>
+        <button class="btn btn-reset" onclick="resetTask6()">↺ Reset</button>
+        <span class="feedback-msg" id="fb6"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Happy exploring! 🧭 Geocaching Adventure Reading Lesson (A2)
+  </footer>
+
+  <script>
+    // Track completed tasks (tasks 1, 2, 4, 5, 6 = 5 graded tasks)
+    const completedTasks = new Set();
+
+    function updateProgress() {
+      const total = 5;
+      const done = completedTasks.size;
+      document.getElementById("progressText").textContent = `Progress: ${done} / ${total} tasks`;
+      document.getElementById("progressFill").style.width = `${(done / total) * 100}%`;
+    }
+
+    function setScoreBadge(id, score, total) {
+      const el = document.getElementById(id);
+      el.textContent = `Score: ${score} / ${total}`;
+      el.classList.remove("perfect", "partial");
+      if (score === total) {
+        el.classList.add("perfect");
+      } else if (score > 0) {
+        el.classList.add("partial");
+      }
+    }
+
+    function setFeedback(id, score, total) {
+      const el = document.getElementById(id);
+      el.classList.remove("good", "try-again");
+      el.classList.add("show");
+      if (score === total) {
+        el.textContent = "Awesome! Everything is correct! 🎉";
+        el.classList.add("good");
+      } else {
+        el.textContent = `Good try! Check the red items and try again.`;
+        el.classList.add("try-again");
+      }
+    }
+
+    function clearFeedback(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("show", "good", "try-again");
+      el.textContent = "";
+    }
+
+    // Fallback SVG badge if local 1.png - 4.png images are not yet in the folder
+    function handleImgFallback(img, filename) {
+      img.onerror = null;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
+          <rect width="400" height="250" fill="#e6f0e6"/>
+          <rect x="14" y="14" width="372" height="222" rx="14" fill="#fffdf8" stroke="#4a834e" stroke-width="3" stroke-dasharray="10 6"/>
+          <circle cx="200" cy="96" r="30" fill="#fef0e1" stroke="#e67e22" stroke-width="3"/>
+          <path d="M188 104 L196 92 L203 100 L210 88 L216 104 Z" fill="#2e6032"/>
+          <text x="200" y="156" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f4022">Place ${filename} here</text>
+          <text x="200" y="182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5d645d">Put your image in the same folder</text>
+        </svg>
+      `;
+      img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    /* ================= TASK 1: FILL IN THE GAPS ================= */
+    const wordBankWords = [
+      "download", "explore", "noise", "screen",
+      "touch", "photo", "team", "careful", "river"
+    ];
+    let selectedWord = null;
+
+    function renderWordBank() {
+      const bank = document.getElementById("wordBank");
+      bank.innerHTML = "";
+      wordBankWords.forEach((word) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "word-chip";
+        btn.textContent = word;
+        btn.dataset.word = word;
+        btn.addEventListener("click", () => selectBankWord(word));
+        bank.appendChild(btn);
+      });
+    }
+
+    function updateWordBankState() {
+      const usedWords = new Set();
+      document.querySelectorAll(".gap-slot").forEach((slot) => {
+        if (slot.dataset.value) usedWords.add(slot.dataset.value);
+      });
+
+      document.querySelectorAll(".word-chip").forEach((chip) => {
+        const w = chip.dataset.word;
+        chip.classList.toggle("used", usedWords.has(w));
+        chip.classList.toggle("selected", selectedWord === w && !usedWords.has(w));
+      });
+
+      const status = document.getElementById("selectedWordStatus");
+      if (selectedWord) {
+        status.textContent = `Selected: "${selectedWord}" — click a blank!`;
+      } else {
+        status.textContent = "Select a word first";
+      }
+    }
+
+    function selectBankWord(word) {
+      const chip = document.querySelector(`.word-chip[data-word="${word}"]`);
+      if (chip && chip.classList.contains("used")) return;
+      selectedWord = selectedWord === word ? null : word;
+      updateWordBankState();
+    }
+
+    function initGapSlots() {
+      document.querySelectorAll(".gap-slot").forEach((slot) => {
+        slot.addEventListener("click", () => {
+          slot.classList.remove("correct", "wrong");
+          // If a word is selected, place it in the slot
+          if (selectedWord) {
+            slot.textContent = selectedWord;
+            slot.dataset.value = selectedWord;
+            slot.classList.add("filled");
+            selectedWord = null;
+            updateWordBankState();
+          } else if (slot.dataset.value) {
+            // If no word is selected and slot is filled, clear it back to the bank
+            slot.textContent = "";
+            delete slot.dataset.value;
+            slot.classList.remove("filled");
+            updateWordBankState();
+          }
+        });
+      });
+    }
+
+    function checkTask1() {
+      let score = 0;
+      const slots = document.querySelectorAll(".gap-slot");
+      slots.forEach((slot) => {
+        const val = (slot.dataset.value || "").toLowerCase();
+        const ans = slot.dataset.answer.toLowerCase();
+        slot.classList.remove("correct", "wrong");
+        if (val === ans) {
+          slot.classList.add("correct");
+          score++;
+        } else {
+          slot.classList.add("wrong");
+        }
+      });
+      setScoreBadge("score1", score, slots.length);
+      setFeedback("fb1", score, slots.length);
+      if (score === slots.length) completedTasks.add(1);
+      else completedTasks.delete(1);
+      updateProgress();
+    }
+
+    function resetTask1() {
+      selectedWord = null;
+      document.querySelectorAll(".gap-slot").forEach((slot) => {
+        slot.textContent = "";
+        delete slot.dataset.value;
+        slot.classList.remove("filled", "correct", "wrong");
+      });
+      updateWordBankState();
+      setScoreBadge("score1", 0, 9);
+      clearFeedback("fb1");
+      completedTasks.delete(1);
+      updateProgress();
+    }
+
+    /* ================= VOCABULARY BLOCK ================= */
+    const vocabData = [
+      { icon: "⬇️", en: "download", ua: "завантажити" },
+      { icon: "📲", en: "free app", ua: "безкоштовний додаток" },
+      { icon: "🧭", en: "explore", ua: "досліджувати" },
+      { icon: "💎", en: "treasure", ua: "скарб" },
+      { icon: "🙌", en: "catch", ua: "зловити" },
+      { icon: "🔔", en: "make a noise", ua: "видавати звук" },
+      { icon: "📱", en: "screen", ua: "екран" },
+      { icon: "👆", en: "touch", ua: "торкнутися" },
+      { icon: "🏆", en: "win points", ua: "виграти бали" },
+      { icon: "⭐", en: "extra points", ua: "додаткові бали" },
+      { icon: "🤝", en: "join a team", ua: "приєднатися до команди" },
+      { icon: "⚠️", en: "be careful", ua: "бути обережним" },
+      { icon: "🚶", en: "walk into people", ua: "наштовхуватися на людей" },
+      { icon: "🚦", en: "cross the street", ua: "переходити вулицю" },
+      { icon: "🌊", en: "fall into a river", ua: "впасти в річку" },
+      { icon: "🌲", en: "forest", ua: "ліс" }
+    ];
+
+    function renderVocab() {
+      const grid = document.getElementById("vocabGrid");
+      grid.innerHTML = vocabData.map(item => `
+        <div class="vocab-item">
+          <div class="vocab-icon">${item.icon}</div>
+          <div>
+            <div class="vocab-en">${item.en}</div>
+            <div class="vocab-ua">${item.ua}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ================= TASK 2: REORDER INSTRUCTIONS ================= */
+    const correctOrder = [
+      "Download the free app.",
+      "Explore your town.",
+      'When you see some treasure, press the "X" button.',
+      "Take a photo.",
+      "When you have ten things, join a team.",
+      "Have fun!"
+    ];
+
+    const initialShuffledOrder = [
+      "Have fun!",
+      "When you have ten things, join a team.",
+      "Take a photo.",
+      "Explore your town.",
+      "Download the free app.",
+      'When you see some treasure, press the "X" button.'
+    ];
+
+    let currentOrder = [...initialShuffledOrder];
+
+    function renderOrderList(checked = false) {
+      const list = document.getElementById("orderList");
+      list.innerHTML = "";
+      currentOrder.forEach((sentence, idx) => {
+        const item = document.createElement("div");
+        item.className = "order-item";
+        if (checked) {
+          item.classList.add(sentence === correctOrder[idx] ? "correct" : "wrong");
+        }
+        item.innerHTML = `
+          <div class="order-pos">${idx + 1}</div>
+          <div class="order-text">${sentence}</div>
+          <div class="order-controls">
+            <button type="button" class="arrow-btn" aria-label="Move up" ${idx === 0 ? "disabled" : ""} onclick="moveOrder(${idx}, -1)">▲</button>
+            <button type="button" class="arrow-btn" aria-label="Move down" ${idx === currentOrder.length - 1 ? "disabled" : ""} onclick="moveOrder(${idx}, 1)">▼</button>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function moveOrder(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= currentOrder.length) return;
+      [currentOrder[index], currentOrder[target]] = [currentOrder[target], currentOrder[index]];
+      renderOrderList(false);
+    }
+
+    function checkTask2() {
+      let score = 0;
+      currentOrder.forEach((sentence, idx) => {
+        if (sentence === correctOrder[idx]) score++;
+      });
+      renderOrderList(true);
+      setScoreBadge("score2", score, correctOrder.length);
+      setFeedback("fb2", score, correctOrder.length);
+      if (score === correctOrder.length) completedTasks.add(2);
+      else completedTasks.delete(2);
+      updateProgress();
+    }
+
+    function showOrderTask2() {
+      currentOrder = [...correctOrder];
+      renderOrderList(true);
+      setScoreBadge("score2", correctOrder.length, correctOrder.length);
+      setFeedback("fb2", correctOrder.length, correctOrder.length);
+      completedTasks.add(2);
+      updateProgress();
+    }
+
+    function resetTask2() {
+      currentOrder = [...initialShuffledOrder];
+      renderOrderList(false);
+      setScoreBadge("score2", 0, correctOrder.length);
+      clearFeedback("fb2");
+      completedTasks.delete(2);
+      updateProgress();
+    }
+
+    /* ================= TASK 3: SPEAKING ZONE ================= */
+    function toggleHint(btn) {
+      const box = btn.nextElementSibling;
+      const isOpen = box.classList.toggle("open");
+      btn.textContent = isOpen ? "🙈 Hide Hint" : "💡 Show Hint";
+    }
+
+    /* ================= TASK 4: TRUE OR FALSE ================= */
+    const tfData = [
+      { text: "1. You have to pay money to download the app.", answer: false },
+      { text: "2. Your phone makes a noise when you are near treasure.", answer: true },
+      { text: "3. You win 100 points when you catch the treasure.", answer: true },
+      { text: "4. You get extra points if you take a photo.", answer: true },
+      { text: "5. You can join a team when you have five things.", answer: false },
+      { text: "6. You must cross the street in front of cars.", answer: false }
+    ];
+    let tfAnswers = {};
+
+    function renderTask4() {
+      const list = document.getElementById("tfList");
+      list.innerHTML = tfData.map((q, idx) => `
+        <div class="tf-item" id="tf-row-${idx}">
+          <div class="tf-sentence">${q.text}</div>
+          <div class="tf-buttons">
+            <button type="button" class="tf-btn" id="tf-t-${idx}" onclick="selectTF(${idx}, true)">True</button>
+            <button type="button" class="tf-btn" id="tf-f-${idx}" onclick="selectTF(${idx}, false)">False</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectTF(idx, val) {
+      tfAnswers[idx] = val;
+      document.getElementById(`tf-row-${idx}`).classList.remove("correct", "wrong");
+      document.getElementById(`tf-t-${idx}`).classList.toggle("active-true", val === true);
+      document.getElementById(`tf-f-${idx}`).classList.toggle("active-false", val === false);
+    }
+
+    function checkTask4() {
+      let score = 0;
+      tfData.forEach((q, idx) => {
+        const row = document.getElementById(`tf-row-${idx}`);
+        row.classList.remove("correct", "wrong");
+        if (tfAnswers[idx] === q.answer) {
+          row.classList.add("correct");
+          score++;
+        } else {
+          row.classList.add("wrong");
+        }
+      });
+      setScoreBadge("score4", score, tfData.length);
+      setFeedback("fb4", score, tfData.length);
+      if (score === tfData.length) completedTasks.add(4);
+      else completedTasks.delete(4);
+      updateProgress();
+    }
+
+    function resetTask4() {
+      tfAnswers = {};
+      renderTask4();
+      setScoreBadge("score4", 0, tfData.length);
+      clearFeedback("fb4");
+      completedTasks.delete(4);
+      updateProgress();
+    }
+
+    /* ================= TASK 5: MULTIPLE CHOICE ================= */
+    const mcData = [
+      { text: "1. Come outside with your ______.", options: ["phone", "book", "TV"], answer: "phone" },
+      { text: "2. Look at your phone's ______.", options: ["bag", "screen", "shoe"], answer: "screen" },
+      { text: "3. Don't walk into ______.", options: ["cafés", "people", "points"], answer: "people" },
+      { text: "4. Take a photo next to the bus ______.", options: ["station", "forest", "team"], answer: "station" },
+      { text: "5. Teams work together and win more ______.", options: ["rivers", "streets", "points"], answer: "points" }
+    ];
+
+    function renderTask5() {
+      const list = document.getElementById("mcList");
+      list.innerHTML = mcData.map((q, idx) => `
+        <div class="mc-item" id="mc-row-${idx}">
+          <div>${q.text}</div>
+          <div class="mc-options">
+            ${q.options.map(opt => `
+              <label class="mc-opt">
+                <input type="radio" name="mc-${idx}" value="${opt}" onchange="document.getElementById('mc-row-${idx}').classList.remove('correct','wrong')" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkTask5() {
+      let score = 0;
+      mcData.forEach((q, idx) => {
+        const row = document.getElementById(`mc-row-${idx}`);
+        const selected = document.querySelector(`input[name="mc-${idx}"]:checked`);
+        row.classList.remove("correct", "wrong");
+        if (selected && selected.value === q.answer) {
+          row.classList.add("correct");
+          score++;
+        } else {
+          row.classList.add("wrong");
+        }
+      });
+      setScoreBadge("score5", score, mcData.length);
+      setFeedback("fb5", score, mcData.length);
+      if (score === mcData.length) completedTasks.add(5);
+      else completedTasks.delete(5);
+      updateProgress();
+    }
+
+    function resetTask5() {
+      renderTask5();
+      setScoreBadge("score5", 0, mcData.length);
+      clearFeedback("fb5");
+      completedTasks.delete(5);
+      updateProgress();
+    }
+
+    /* ================= TASK 6: MATCH SENTENCE HALVES ================= */
+    const matchData = [
+      { start: "1. When you are near treasure,", answer: "your phone makes a noise." },
+      { start: "2. When you have ten things,", answer: "join a team." },
+      { start: "3. In the town centre,", answer: "you mustn't walk into people." },
+      { start: "4. Near the water,", answer: "don't fall into a river!" },
+      { start: "5. To win extra points,", answer: "take a photo of your treasure." }
+    ];
+
+    const matchEndings = [
+      "take a photo of your treasure.",
+      "your phone makes a noise.",
+      "don't fall into a river!",
+      "join a team.",
+      "you mustn't walk into people."
+    ];
+
+    function renderTask6() {
+      const list = document.getElementById("matchList");
+      list.innerHTML = matchData.map((q, idx) => `
+        <div class="match-item" id="match-row-${idx}">
+          <div class="match-start">${q.start}</div>
+          <select class="match-select" id="match-sel-${idx}" onchange="document.getElementById('match-row-${idx}').classList.remove('correct','wrong')">
+            <option value="">-- Choose an ending --</option>
+            ${matchEndings.map(end => `<option value="${end}">${end}</option>`).join("")}
+          </select>
+        </div>
+      `).join("");
+    }
+
+    function checkTask6() {
+      let score = 0;
+      matchData.forEach((q, idx) => {
+        const row = document.getElementById(`match-row-${idx}`);
+        const val = document.getElementById(`match-sel-${idx}`).value;
+        row.classList.remove("correct", "wrong");
+        if (val === q.answer) {
+          row.classList.add("correct");
+          score++;
+        } else {
+          row.classList.add("wrong");
+        }
+      });
+      setScoreBadge("score6", score, matchData.length);
+      setFeedback("fb6", score, matchData.length);
+      if (score === matchData.length) completedTasks.add(6);
+      else completedTasks.delete(6);
+      updateProgress();
+    }
+
+    function resetTask6() {
+      renderTask6();
+      setScoreBadge("score6", 0, matchData.length);
+      clearFeedback("fb6");
+      completedTasks.delete(6);
+      updateProgress();
+    }
+
+    /* ================= INIT ================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderWordBank();
+      initGapSlots();
+      renderVocab();
+      renderOrderList(false);
+      renderTask4();
+      renderTask5();
+      renderTask6();
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
